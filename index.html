@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Operación: Recupera Tu Sonrisa</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="game-container">
+        <div id="bg"></div>
+        <div id="progress-bar-container"><div id="progress-bar"></div></div>
+
+        <section id="screen-start" class="screen active">
+            <div class="content" style="text-align:center;">
+                <div class="char" id="intro-char" style="font-size:60px;margin-bottom:12px;">🌸</div>
+                <h1 class="title" style="font-size:1.5rem;">OPERACIÓN:<br>RECUPERA TU SONRISA</h1>
+                <p class="subtitle" style="font-size:0.8rem;margin-bottom:8px;">Espero que me perdones reina 🥺</p>
+                <button class="btn" id="btn-start">INICIAR MISIÓN</button>
+                <button class="btn" id="btn-gato-start" style="font-size:0.85rem;padding:10px 20px;margin-top:8px;background:#d4a0c7;box-shadow:0 4px 0 #b882ab;width:200px;">🐱 ¿Gato?</button>
+                <p style="font-size:0.7rem;color:#aaa;margin-top:12px;">Ir a misión:</p>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;max-width:280px;margin:0 auto;">
+                    <button class="btn" style="font-size:0.7rem;padding:7px 4px;background:#c39fd8;box-shadow:0 3px 0 #a078b8;border-radius:10px;color:#fff;width:100%;" id="btn-m1-direct">🎯 Misión 1</button>
+                    <button class="btn" style="font-size:0.7rem;padding:7px 4px;background:#a57cc0;box-shadow:0 3px 0 #8a5fa5;border-radius:10px;color:#fff;width:100%;" id="btn-m2-direct">🔍 Misión 2</button>
+                    <button class="btn" style="font-size:0.7rem;padding:7px 4px;background:#8e6aaa;box-shadow:0 3px 0 #755590;border-radius:10px;color:#fff;width:100%;" id="btn-m3-direct">💌 Mensaje</button>
+                    <button class="btn" style="font-size:0.7rem;padding:7px 4px;background:#7a5099;box-shadow:0 3px 0 #653d82;border-radius:10px;color:#fff;width:100%;" id="btn-final-direct">🏆 Final</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="screen-m1" class="screen">
+            <div class="content" style="text-align:center;">
+                <h2 style="font-size:1.3rem;">Misión 1: Vuelo de Aventura</h2>
+                <p style="font-size:0.85rem;color:#888;margin-bottom:5px;">Esquiva los meteoritos y llega al planeta corazón.</p>
+                <div id="m1-score" style="font-weight:700;font-size:1.1rem;margin-bottom:5px;color:var(--pink-d);">Distancia: 0%</div>
+                <div id="m1-health" style="font-size:1.2rem;margin-bottom:5px;">❤️❤️❤️</div>
+                <div id="rocket-game-area" style="position:relative;width:100%;height:320px;background:linear-gradient(180deg,#0a0015 0%,#1a0030 40%,#2d1b69 70%,#4a2c8a 100%);border-radius:20px;overflow:hidden;cursor:none;touch-action:none;border:2px solid rgba(255,255,255,0.2);"></div>
+                <div id="m1-success" class="hidden" style="margin-top:10px;">
+                    <p class="celebration">¡Llegaste al planeta corazón! 🌍❤️</p>
+                    <p class="subtitle" style="margin-bottom:15px;font-size:0.85rem;">¡Lo lograste Reina!</p>
+                    <button class="btn" id="btn-m1-next">CONTINUAR</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="screen-m2" class="screen">
+            <div class="content" style="text-align:center;">
+                <h2 style="font-size:1.3rem;">Misión 2: El Interrogatorio</h2>
+                <div class="qcard" id="qcard">
+                    <p style="font-weight:600; margin-bottom:5px;">¿Quién cometió el error que nos trajo hasta aquí?</p>
+                    <div class="opts" id="opts">
+                        <button class="opt" data-ok="0">A) Un extraterrestre 🛸</button>
+                        <button class="opt" data-ok="0">B) Un gato que controla el universo 🐱‍👤</button>
+                        <button class="opt" data-ok="1">C) Yo... sí, fui yo 🙇</button>
+                    </div>
+                </div>
+                <div id="m2-success" class="hidden">
+                    <p class="celebration">¡CONFESIÓN ACEPTADA!</p>
+                    <p class="subtitle" style="margin-bottom:15px;">El sospechoso reconoce los cargos. 📋</p>
+                    <button class="btn" id="btn-m2-next">SIGUIENTE</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="screen-m3" class="screen emotive-bg">
+            <div class="content" style="text-align:center;">
+                <h2 style="font-size:1.3rem;">Mensaje Prioritario</h2>
+                <div class="msg-box">
+                    <p id="tw-text"></p>
+                </div>
+                <button class="btn hidden" id="btn-m3-next">CONTINUAR</button>
+            </div>
+        </section>
+
+        <section id="screen-final" class="screen">
+            <div class="content" style="text-align:center;">
+                <h1 class="title" style="font-size:1.6rem;">¿MISIÓN COMPLETADA?</h1>
+                <div class="dletter" id="dletter">
+                    <div class="letter-cover" id="letter-cover">💌 Abrir Carta</div>
+                    <div class="letter-content" id="letter-content">
+                        <p style="color:#666; margin-bottom:20px;">Puede que no tenga un botón mágico para solucionar todo, pero sí tengo muchas ganas de arreglar las cosas contigo.</p>
+                        <div class="final-opts">
+                            <button class="btn opt" id="btn-forgive">Te perdono ❤️</button>
+                            <button class="btn opt" id="btn-angry">Todavía estoy enojada 😾</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="screen-result" class="screen">
+            <div class="content" style="text-align:center;" id="result-box"></div>
+        </section>
+
+        <section id="screen-gato" class="screen">
+            <div class="content" style="text-align:center;">
+                <h1 class="title" style="font-size:1.4rem;">¿Debería usar el traje de gato?</h1>
+                <p style="font-size:3rem;margin-bottom:25px;">🐱🐈‍⬛</p>
+                <div style="display:flex;flex-direction:column;align-items:flex-start;gap:15px;margin:25px auto 0;max-width:320px;">
+                    <button class="btn opt" id="btn-gato-yes" style="background:#ff85a2;">Sí 😺</button>
+                    <button class="btn opt" id="btn-gato-no" style="background:#a29bfe;">No 😾</button>
+                </div>
+            </div>
+        </section>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
