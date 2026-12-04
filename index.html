@@ -16,7 +16,7 @@
             <div class="content" style="text-align:center;">
                 <div class="char" id="intro-char" style="font-size:60px;margin-bottom:12px;">🌸</div>
                 <h1 class="title" style="font-size:1.5rem;">OPERACIÓN:<br>RECUPERA TU SONRISA</h1>
-                <p class="subtitle" style="font-size:0.8rem;margin-bottom:8px;">Espero que me perdones reina 🥺</p>
+                <p class="subtitle" style="font-size:0.8rem;margin-bottom:8px;">Se detectó un problema bastante serio... alguien hizo enojar a una persona muy especial.</p>
                 <button class="btn" id="btn-start">INICIAR MISIÓN</button>
                 <button class="btn" id="btn-gato-start" style="font-size:0.85rem;padding:10px 20px;margin-top:8px;background:#d4a0c7;box-shadow:0 4px 0 #b882ab;width:200px;">🐱 ¿Gato?</button>
                 <p style="font-size:0.7rem;color:#aaa;margin-top:12px;">Ir a misión:</p>
@@ -38,7 +38,7 @@
                 <div id="rocket-game-area" style="position:relative;width:100%;height:320px;background:linear-gradient(180deg,#0a0015 0%,#1a0030 40%,#2d1b69 70%,#4a2c8a 100%);border-radius:20px;overflow:hidden;cursor:none;touch-action:none;border:2px solid rgba(255,255,255,0.2);"></div>
                 <div id="m1-success" class="hidden" style="margin-top:10px;">
                     <p class="celebration">¡Llegaste al planeta corazón! 🌍❤️</p>
-                    <p class="subtitle" style="margin-bottom:15px;font-size:0.85rem;">¡Lo lograste Reina!</p>
+                    <p class="subtitle" style="margin-bottom:15px;font-size:0.85rem;">El planeta te espera con los brazos abiertos. ¡Qué bonito!</p>
                     <button class="btn" id="btn-m1-next">CONTINUAR</button>
                 </div>
             </div>
@@ -97,10 +97,11 @@
             <div class="content" style="text-align:center;">
                 <h1 class="title" style="font-size:1.4rem;">¿Debería usar el traje de gato?</h1>
                 <p style="font-size:3rem;margin-bottom:25px;">🐱🐈‍⬛</p>
-                <div style="display:flex;flex-direction:column;align-items:flex-start;gap:15px;margin:25px auto 0;max-width:320px;">
+                <div id="gato-container" class="gato-container" style="margin:25px auto 0;align-items:center;">
                     <button class="btn opt" id="btn-gato-yes" style="background:#ff85a2;">Sí 😺</button>
                     <button class="btn opt" id="btn-gato-no" style="background:#a29bfe;">No 😾</button>
                 </div>
+                <p id="gato-msg" class="celebration hidden" style="margin-top:20px;"></p>
             </div>
         </section>
     </div>
